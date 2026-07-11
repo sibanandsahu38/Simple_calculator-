@@ -1,15 +1,3 @@
-/*
- * Human Calculator (C version)
- * ------------------------------
- * A simple command-line calculator that performs everyday arithmetic
- * the way a human would with a physical/handheld calculator:
- * addition, subtraction, multiplication, division, percentage,
- * power, and square root — with support for chaining calculations
- * using the previous result.
- *
- * Author: <your name here>
- */
-
 #include <stdio.h>
 #include <math.h>
 
@@ -24,8 +12,6 @@ double subtract(double a, double b) {
 double multiply(double a, double b) {
     return a * b;
 }
-
-/* Returns 1 on success, 0 if division by zero was attempted */
 int divide(double a, double b, double *result) {
     if (b == 0) {
         return 0;
@@ -33,8 +19,6 @@ int divide(double a, double b, double *result) {
     *result = a / b;
     return 1;
 }
-
-/* Returns b% of a — mimics how a physical calculator's % key behaves */
 double percentage(double a, double b) {
     return a * (b / 100.0);
 }
@@ -42,8 +26,6 @@ double percentage(double a, double b) {
 double power(double a, double b) {
     return pow(a, b);
 }
-
-/* Returns 1 on success, 0 if input is negative */
 int square_root(double a, double *result) {
     if (a < 0) {
         return 0;
@@ -51,8 +33,6 @@ int square_root(double a, double *result) {
     *result = sqrt(a);
     return 1;
 }
-
-/* Reads a double safely, re-prompting on invalid input */
 double get_number(const char *prompt) {
     double value;
     int valid;
@@ -63,10 +43,9 @@ double get_number(const char *prompt) {
 
         if (!valid) {
             printf("Please enter a valid number.\n");
-            while (getchar() != '\n'); /* clear invalid input from buffer */
+            while (getchar() != '\n'); 
         }
     } while (!valid);
-
     return value;
 }
 
