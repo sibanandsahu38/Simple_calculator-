@@ -1,6 +1,6 @@
-# 🧮 Human Calculator
+# 🧮 Human Calculator (C)
 
-A simple, beginner-friendly **command-line calculator** built in Python that performs everyday arithmetic the same way a human would with a regular handheld calculator — addition, subtraction, multiplication, division, percentage, power, and square root — with support for chaining calculations using the previous result.
+A simple, beginner-friendly **command-line calculator** built in C that performs everyday arithmetic the same way a human would with a regular handheld calculator — addition, subtraction, multiplication, division, percentage, power, and square root — with support for chaining calculations using the previous result.
 
 This is my first GitHub project! 🎉
 
@@ -24,8 +24,8 @@ This is my first GitHub project! 🎉
 
 ```
 human-calculator/
-├── calculator.py    # Main program
-└── README.md        # Project documentation
+├── calculator.c    # Main program
+└── README.md       # Project documentation
 ```
 
 ---
@@ -33,7 +33,7 @@ human-calculator/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Python 3](https://www.python.org/downloads/) installed on your machine
+- A C compiler such as `gcc` installed on your machine
 
 ### Installation
 
@@ -43,9 +43,20 @@ human-calculator/
    cd human-calculator
    ```
 
-2. Run the program:
+2. Compile the program:
    ```bash
-   python calculator.py
+   gcc calculator.c -o calculator -lm
+   ```
+   > `-lm` links the math library, needed for the square root and power functions.
+
+3. Run it:
+   ```bash
+   ./calculator
+   ```
+
+   On Windows (MinGW), the same compile command works. The output file will be `calculator.exe`, so run it with:
+   ```bash
+   calculator.exe
    ```
 
 ---
@@ -62,7 +73,7 @@ When you run the program, you'll see a menu like this:
   4. Divide     (/)
   5. Percentage (%)
   6. Power      (^)
-  7. Square Root (√)
+  7. Square Root (sqrt)
   0. Exit
 =============================
 Choose an operation (0-7):
@@ -77,14 +88,14 @@ Choose an operation (0-7): 1
 Enter first number: 10
 Enter second number: 5
 
-✅ Result: 15.0
+Result: 15
 ```
 
 ---
 
 ## 🛠️ Built With
 
-- [Python 3](https://www.python.org/) — no external libraries required
+- C (C99), using only the standard library and `math.h`
 
 ---
 
@@ -98,6 +109,11 @@ This is a learning project, but suggestions and pull requests are always welcome
 
 This project is open source and available under the [MIT License](LICENSE).
 
+---
+
+## 🙋 Author
+
+Made with ❤️ by **<your name here>** — my first step into open source!
 ---
 
 ## 🙋 Author
